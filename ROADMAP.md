@@ -1,13 +1,13 @@
 # 路線圖
 
 > 本 repo 後續工作的單一真相源。做完一項，就在同一個 commit 刪掉那一列；新工作只加在這裡。
-> 現況段是 2026-12-09 依 `main` `cb633a6` 的快照，開工前先重查 GitHub。
+> 現況段是 2026-12-09 依 `main` `a71e5bb` 的快照，開工前先重查 GitHub。
 
 ## 現況
 
-`SanHsien` 帳號的 `.github` 預設檔 repo，建立於 2026-11-29，單一提交 `cb633a6`。目前只有 `README.md` 與 `.github/FUNDING.yml`（`ko_fi: SanHsien`），沒有程式碼、依賴宣告或 workflow。
+`SanHsien` 帳號的 `.github` 預設檔 repo，建立於 2026-11-29（首個提交 `cb633a6`）。目前只有 `README.md`、`.github/FUNDING.yml`（`ko_fi: SanHsien`）與 2026-12-09 補上的 `AGENTS.md`、本檔、`.github/dependabot.yml`，沒有程式碼、依賴宣告或 workflow。
 
-艦隊標準的處置（2026-12-09）：`dependabot` 有檔（github-actions，目前沒有 workflow 可掃，留著讓日後新增的 workflow 自動被涵蓋）；`ci`、`codeql`、`freshness` 沒有東西可測、可掃、可比對，以 `fleet-waiver` 豁免，理由寫在 `.github/dependabot.yml` 開頭。怎麼查：`python -m fleet_ops audit`（在 `repo-fleet-ops`）。
+艦隊標準的處置（2026-12-09）：`dependabot` 有檔（github-actions，目前沒有 workflow 可掃，留著讓日後新增的 workflow 自動被涵蓋）；`ci`、`codeql`、`freshness` 沒有東西可測、可掃、可比對，以 `fleet-waiver` 豁免；`multi-commit` 也豁免（建立於一次性歷史壓縮之後，不該再壓）。四條理由都寫在 `.github/dependabot.yml` 開頭。怎麼查：`python -m fleet_ops audit`（在 `repo-fleet-ops`）。
 
 ## 近期：可以直接動手
 

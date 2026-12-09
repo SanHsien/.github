@@ -1,3 +1,4 @@
+# fleet-waiver: multi-commit -- 2026-11-29 建立，晚於艦隊一次性歷史壓縮（PLAYBOOK §5），從來沒有需要清理的舊歷史；正常工作累積的提交不該逼它重寫一次
 # fleet-waiver: ci -- 這個 repo 只有 README.md 與 .github/FUNDING.yml（共用贊助設定），沒有程式碼、測試、build 或會讓「壞改動變紅」的東西；只為了有 workflow 而加一個 YAML 語法檢查是裝飾，不是保護（repo-fleet-ops AGENTS.md「不要做的事」）。出現任何腳本、workflow-templates 或可驗證的檔案格式時改加 CI 並移除本行
 # fleet-waiver: codeql -- 沒有任何 CodeQL 支援語言的原始碼；對空的語言矩陣啟用 code scanning 只會產生「no source code seen」的失敗，而非可信的訊號（PLAYBOOK §1「語言矩陣要對得上 repo 真正有的程式碼」）。新增程式碼時依實際語言加 workflow 並移除本行
 # fleet-waiver: freshness -- 沒有任何依賴宣告檔（沒有 package.json／requirements／pyproject 等）可以比對宣告下限。新增依賴宣告時改加 dependency-freshness workflow 並移除本行
