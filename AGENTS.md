@@ -8,15 +8,14 @@
 `SECURITY`、issue／PR 範本）與 `.github/FUNDING.yml`，會成為 `SanHsien` 底下**沒有自己那份**的所有
 repo 的預設。所以改這裡的檔案＝同時改所有 repo 的預設，動手前先想影響面。
 
-目前內容只有 `README.md` 與 `.github/FUNDING.yml`（Ko-fi 贊助設定）。使用繁體中文溝通。
+共用贊助設定包含 Ko-fi 與綠界。維護時用 `pwsh -NoProfile -File tools/verify.ps1` 核對兩個目標。使用繁體中文溝通。
 
 ## 硬性邊界
 
 - **不放任何與特定 repo 綁死的內容**：這裡的檔案會被所有 repo 繼承。
 - **不放個資、憑證、私有 repo 名稱。** 這是 public repo，且預設檔會顯示在每個 repo 的頁面上。
-- **不為了讓稽核變綠加裝飾用 workflow。** 這個 repo 沒有程式碼可測、沒有依賴可掃；`dependabot`
-  以外的 `ci`、`codeql`、`freshness` 都是 `.github/dependabot.yml` 開頭的 `fleet-waiver`（理由必填）。
-  日後出現可驗證的東西（腳本、`workflow-templates/`、有格式要求的檔案）才加對應檢查並移除該行 waiver。
+- **不為了讓稽核變綠加裝飾用 workflow。** Windows CI 只核對共用贊助目標，Dependabot 追蹤使用的 action。
+  `codeql`、`freshness` 的豁免與理由見 `.github/dependabot.yml`。出現對應的程式碼或依賴宣告時補上檢查並移除該行豁免。
 - **之後要做什麼，只寫在 [`ROADMAP.md`](ROADMAP.md)。** 完成或新增工作時在同一個 commit 更新它。
 - 專案指令檔只放 `AGENTS.md`，不建 `CLAUDE.md`、`GEMINI.md`。
 

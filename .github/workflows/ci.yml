@@ -1,0 +1,30 @@
+name: Check shared funding destinations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/FUNDING.yml
+      - .github/workflows/ci.yml
+      - tools/verify.ps1
+  pull_request:
+    paths:
+      - .github/FUNDING.yml
+      - .github/workflows/ci.yml
+      - tools/verify.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify global sponsor destinations (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: ./tools/verify.ps1
